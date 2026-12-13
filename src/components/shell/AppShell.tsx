@@ -2,22 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { BrandIcon } from "@/components/shell/BrandIcon";
 import { ProfileMenu } from "@/components/shell/ProfileMenu";
+import { RightNavSidebar } from "@/components/shell/RightNavSidebar";
 import { SidebarOutline } from "@/components/shell/SidebarOutline";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 import { TopWorkspaceNav } from "@/components/shell/TopWorkspaceNav";
-
-const NAV_ITEMS = [
-  { href: "/", label: "Dashboard" },
-  { href: "/subjects", label: "Subjects" },
-  { href: "/search", label: "Search" },
-  { href: "/reviews", label: "Reviews" },
-  { href: "/archive", label: "Archive" },
-  { href: "/profile", label: "Profile" },
-  { href: "/settings/data", label: "Settings & Data" },
-] as const;
 
 function SidebarToggleIcon({ open, side }: { open: boolean; side: "left" | "right" }) {
   const showLeftArrow = side === "left" ? open : !open;
@@ -93,26 +84,9 @@ export function AppShell({ userEmail, children }: { userEmail: string; children:
               rightOpen ? "translate-x-0" : "translate-x-full"
             }`}
           >
-            <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#525252]">
-              Navigation
-            </p>
-            <nav aria-label="Main navigation" className="flex flex-col gap-0.5">
-              {NAV_ITEMS.map((item) => {
-                const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`rounded-[3px] px-3 py-2 text-sm transition-colors ${
-                      active ? "bg-[#edf5ff] font-medium text-[#0f62fe]" : "text-[#525252] hover:bg-[#f4f4f4] hover:text-[#161616]"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
+            <Suspense fallback={null}>
+              <RightNavSidebar />
+            </Suspense>
           </aside>
         </div>
       </div>

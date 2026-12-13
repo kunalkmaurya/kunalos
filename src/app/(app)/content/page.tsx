@@ -1,10 +1,18 @@
-import { AreaDashboardClient } from "@/components/workspace/AreaDashboardClient";
+import { Suspense } from "react";
+import { ContentDashboardClient } from "@/components/content/ContentDashboardClient";
 import { requirePageUser } from "@/lib/current-user";
-import { WORKSPACE_AREAS } from "@/lib/workspace-areas";
-import { listSubjects } from "@/services/subjects.service";
+import { getContentDashboard } from "@/services/content.service";
 
-export default async function ContentDashboardPage() {
+async function ContentDashboardDataLoader() {
   const user = await requirePageUser("/content");
-  const { items } = await listSubjects(user.appUserId, { archived: false, limit: 12 });
-  return <AreaDashboardClient config={WORKSPACE_AREAS.content} subjects={items} />;
+  const data = await getContentDashboard(user.appUserId);
+  return <ContentDashboardClient data={data} />;
+}
+
+export default function ContentDashboardPage() {
+  return (
+    <Suspense fallback={<div className="p-6 text-sm text-[#525252]">Loading content dashboard...</div>}>
+      <ContentDashboardDataLoader />
+    </Suspense>
+  );
 }
