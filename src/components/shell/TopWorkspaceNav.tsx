@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const TOP_WORKSPACES = [
   { href: "/", label: "Learning", match: (p: string) => p === "/" || p.startsWith("/subjects") || p.startsWith("/topics") },
+  { href: "/todos", label: "Todo", match: (p: string) => p.startsWith("/todos") },
   { href: "/content", label: "Content", match: (p: string) => p.startsWith("/content") },
   { href: "/finance", label: "Finance", match: (p: string) => p.startsWith("/finance") },
   { href: "/health", label: "Health", match: (p: string) => p.startsWith("/health") },
