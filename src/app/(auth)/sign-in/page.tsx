@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
 import { AuthShell } from "@/components/auth/AuthShell";
+import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { authClient } from "@/lib/auth-client";
 import { sanitizeRedirectPath } from "@/lib/security";
 
@@ -43,12 +44,23 @@ function SignInForm() {
 
   return (
     <AuthShell title="Sign in" subtitle="Access your personal learning workspace">
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="space-y-4">
         {error ? (
           <div role="alert" className="border-l-4 border-[#da1e28] bg-[#fff1f1] p-3 text-sm text-[#da1e28]">
             {error}
           </div>
         ) : null}
+        <GoogleSignInButton
+          callbackURL={nextPath}
+          disabled={loading}
+          onError={(msg) => setError(msg)}
+        />
+        <div className="relative flex items-center py-1">
+          <div className="flex-grow border-t border-[#e0e0e0]" />
+          <span className="mx-3 shrink-0 text-xs uppercase text-[#6f6f6f]">or</span>
+          <div className="flex-grow border-t border-[#e0e0e0]" />
+        </div>
+        <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label htmlFor="email" className="block text-xs font-medium text-[#525252]">
             Email
@@ -97,7 +109,8 @@ function SignInForm() {
             Autofill test user (dev only)
           </button>
         ) : null}
-      </form>
+        </form>
+      </div>
       <div className="mt-6 flex flex-wrap justify-between gap-2 border-t border-[#e0e0e0] pt-4 text-xs">
         <Link href="/sign-up" className="text-[#0f62fe] hover:underline">
           Create an account

@@ -3,14 +3,30 @@ import { nextCookies } from "better-auth/next-js";
 import { getPool } from "@/db/pool";
 import { sendAuthEmail } from "@/lib/email";
 
+const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim();
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
+
+function vercelOrigin(host: string | undefined): string | undefined {
+  const trimmed = host?.trim();
+  return trimmed ? `https://${trimmed}` : undefined;
+}
+
 export const auth = betterAuth({
   database: getPool(),
   secret: process.env.BETTER_AUTH_SECRET,
-  baseURL: process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  baseURL:
+    process.env.BETTER_AUTH_URL ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    vercelOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL) ||
+    vercelOrigin(process.env.VERCEL_URL) ||
+    "http://localhost:3000",
   trustedOrigins(request) {
     const origins = [
       process.env.BETTER_AUTH_URL,
       process.env.NEXT_PUBLIC_SITE_URL,
+      vercelOrigin(process.env.VERCEL_URL),
+      vercelOrigin(process.env.VERCEL_BRANCH_URL),
+      vercelOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL),
     ].filter((v): v is string => Boolean(v));
     if (process.env.NODE_ENV !== "production" && request) {
       const origin = request.headers.get("origin");
@@ -20,6 +36,16 @@ export const auth = betterAuth({
     }
     return origins;
   },
+  ...(googleClientId && googleClientSecret
+    ? {
+        socialProviders: {
+          google: {
+            clientId: googleClientId,
+            clientSecret: googleClientSecret,
+          },
+        },
+      }
+    : {}),
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: process.env.REQUIRE_EMAIL_VERIFICATION === "true",
