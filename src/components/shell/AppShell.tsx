@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { BrandIcon } from "@/components/shell/BrandIcon";
 import { ProfileMenu } from "@/components/shell/ProfileMenu";
 import { SidebarOutline } from "@/components/shell/SidebarOutline";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
@@ -53,8 +54,9 @@ export function AppShell({ userEmail, children }: { userEmail: string; children:
     <div className="flex min-h-dvh flex-col bg-[#f4f4f4] text-[#161616]">
       <header className="sticky top-0 z-30 flex h-12 items-center justify-between border-b border-[#393939] bg-[#161616] px-4 text-white">
         <div className="flex items-center gap-3">
-          <Link href="/" className="text-sm font-semibold tracking-tight">
-            Kunal OS
+          <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight">
+            <BrandIcon className="h-6 w-6 shrink-0" />
+            <span>Kunal OS</span>
           </Link>
           <TopWorkspaceNav />
         </div>

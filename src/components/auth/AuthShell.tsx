@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BrandIcon } from "@/components/shell/BrandIcon";
 
 export function AuthShell({
   title,
@@ -11,7 +12,8 @@ export function AuthShell({
 }) {
   return (
     <div className="flex min-h-dvh flex-col bg-[#f4f4f4] text-[#161616]">
-      <header className="flex h-12 items-center border-b border-[#393939] bg-[#161616] px-4 text-white">
+      <header className="flex h-12 items-center gap-2 border-b border-[#393939] bg-[#161616] px-4 text-white">
+        <BrandIcon className="h-6 w-6 shrink-0" />
         <span className="text-sm font-semibold tracking-tight">
           Kunal OS
         </span>
