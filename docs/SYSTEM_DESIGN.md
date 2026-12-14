@@ -26,6 +26,8 @@ flowchart LR
 
 The browser renders the dashboard and study pages and sends mutations to the server. Server-side domain services validate input, establish the current owner, enforce ownership, and perform database operations. PostgreSQL stores the hierarchy and note content. Search uses the same database, avoiding a second index to keep in sync.
 
+The authenticated app mounts a Redux Toolkit provider for shared client UI state such as sidebar visibility. Each provider creates its own store. Persisted learning data continues to flow through server pages and API requests; Redux is not the source of truth for database records.
+
 **Technology choices to make before coding:** select a PostgreSQL host, authentication provider, database access layer, and rich-text editor. Choose libraries only after reading the relevant installed Next.js documentation and checking compatibility with this project version. No database or authentication package is installed today.
 
 ## 3. Boundaries and responsibilities

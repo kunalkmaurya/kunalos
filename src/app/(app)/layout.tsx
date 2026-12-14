@@ -1,10 +1,11 @@
 import { Suspense, type ReactNode } from "react";
 import { AppShell } from "@/components/shell/AppShell";
 import { requirePageUser } from "@/lib/current-user";
+import { StoreProvider } from "@/store/StoreProvider";
 
 async function AuthenticatedShell({ children }: { children: ReactNode }) {
   const user = await requirePageUser("/");
-  return <AppShell userEmail={user.email}>{children}</AppShell>;
+  return <StoreProvider><AppShell userEmail={user.email}>{children}</AppShell></StoreProvider>;
 }
 
 export default function AuthenticatedAppLayout({

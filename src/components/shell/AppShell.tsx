@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, type ReactNode } from "react";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { toggleLeftSidebar, toggleRightSidebar } from "@/store/workspace-slice";
 import { BrandIcon } from "@/components/shell/BrandIcon";
 import { ProfileMenu } from "@/components/shell/ProfileMenu";
 import { RightNavSidebar } from "@/components/shell/RightNavSidebar";
@@ -23,23 +25,24 @@ function SidebarToggleIcon({ open, side }: { open: boolean; side: "left" | "righ
 
 export function AppShell({ userEmail, children }: { userEmail: string; children: ReactNode }) {
   const pathname = usePathname();
-  const [leftOpen, setLeftOpen] = useState(true);
-  const [rightOpen, setRightOpen] = useState(false);
+  const dispatch = useAppDispatch();
+  const leftOpen = useAppSelector((state) => state.workspace.leftOpen);
+  const rightOpen = useAppSelector((state) => state.workspace.rightOpen);
 
   const hasSubjectContext = /^\/(subjects|topics)\/[0-9a-f-]{36}/.test(pathname);
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.code === "KeyB") {
         e.preventDefault();
-        setRightOpen((v) => !v);
+        dispatch(toggleRightSidebar());
       } else if (e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.code === "KeyB" && hasSubjectContext) {
         e.preventDefault();
-        setLeftOpen((v) => !v);
+        dispatch(toggleLeftSidebar());
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [hasSubjectContext]);
+  }, [dispatch, hasSubjectContext]);
 
   return (
     <div className="flex min-h-dvh flex-col bg-[#f4f4f4] text-[#161616]">
@@ -56,7 +59,7 @@ export function AppShell({ userEmail, children }: { userEmail: string; children:
           <ThemeToggle />
           <button
             type="button"
-            onClick={() => setRightOpen((v) => !v)}
+            onClick={() => dispatch(toggleRightSidebar())}
             aria-expanded={rightOpen}
             aria-controls="main-sidenav"
             aria-label={rightOpen ? "Hide navigation sidebar" : "Show navigation sidebar"}

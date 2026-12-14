@@ -2,6 +2,11 @@
 
 This document records the resolved open decisions from `docs/PRD.md`, `docs/SYSTEM_DESIGN.md`, `docs/DATABASE_DESIGN.md`, `docs/API_DESIGN.md`, and `docs/IMPLEMENTATION_BRIEF.md`.
 
+## Client state management
+
+- Redux Toolkit and React Redux manage shared client UI state inside the authenticated app. The store is created per mounted provider instance and is not a module singleton, so server requests do not share state.
+- Sidebar visibility is the first Redux slice. Server-fetched learning data remains owned by the existing pages, API, and PostgreSQL; short-lived form drafts and note autosave state remain local to their components.
+
 ## 1. Authentication & Session Management
 
 - **Provider:** `better-auth` backed by the application's PostgreSQL `pg.Pool`.

@@ -13,6 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.16.0",
     "@tiptap/extension-link": "^3.35.2",
     "@tiptap/pm": "^3.35.2",
     "@tiptap/react": "^3.35.2",
@@ -23,6 +24,7 @@
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-redux": "^9.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
