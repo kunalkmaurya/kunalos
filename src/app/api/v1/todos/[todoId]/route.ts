@@ -7,6 +7,7 @@ import { deleteTodo, updateTodo } from "@/services/todos.service";
 const patchTodoSchema = z
   .object({
     title: z.string().trim().min(1, "Title is required.").max(240).optional(),
+    category: z.string().trim().min(1, "Category is required.").max(80).optional(),
     isDone: z.boolean().optional(),
     status: z.enum(["todo", "in_progress", "done"]).optional(),
     priority: z.enum(["low", "normal", "high"]).optional(),

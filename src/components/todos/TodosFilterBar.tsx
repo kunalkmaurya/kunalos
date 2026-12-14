@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { TopicPriority } from "@/types/domain";
 
 const TABS = [
-  { key: "all", href: "/todos", label: "All Todos" },
+  { key: "overview", href: "/todos", label: "All Todos" },
   { key: "board", href: "/todos?view=board", label: "Board" },
   { key: "pending", href: "/todos?view=pending", label: "Pending" },
   { key: "completed", href: "/todos?view=completed", label: "Completed" },

@@ -170,3 +170,21 @@ For an initial personal release, validate with real use rather than a fixed grow
 ## Standalone goals workspace
 
 The `/goals` workspace is independent of learning subjects. A user can create 10-year, 5-year, 2-year, 1-year, monthly, and weekly goals. Each goal has a title, optional description and target date, and a status. A shorter goal may link to one longer goal, but the link is optional. The goals dashboard offers an overview, month and week focus, and a view for each time frame. Learning subject goals remain part of the learning area and do not appear here.
+
+## Todo workspace
+
+The Todo sidebar has Overview, Monthly, Weekly, and Daily views. Overview shows all standalone todos, summary counts, priority filters, the existing Kanban board, and linked topic tasks. Monthly and Weekly show tasks whose due dates fall in the current calendar month or Monday–Sunday week. Daily shows tasks due today on the Kanban board. Tasks without due dates remain in Overview. Creating a task from a period view defaults its due date to today; the user can change it.
+
+Todo tasks have a category, such as DSA, Web, or AI. Existing tasks use General. The creation form starts with General, lets the user replace it with another category, and suggests categories already in use. Clearing the category still creates the task under General. Every Todo view groups standalone tasks by category. The next Todo feature pass will introduce an explicit planning period and user-managed Kanban columns. The due-date views are an initial navigation and focus layer, not a substitute for those fields.
+
+The Monthly dashboard supports choosing any calendar month, viewing month-specific counts and completion progress, filtering open and completed tasks, and managing tasks grouped by calendar week. A task's title, priority, and due date can be edited there. A task moved to another month appears in that month's dashboard. New tasks created from Monthly default to today for the current month, or the first day for another selected month.
+
+On Monthly, summary cards and month progress appear above the category tabs. Categories appear once as tabs with an All tab and task counts. Choosing a category filters the month metrics and week list to that category. The task list remains grouped by calendar week.
+
+Monthly tasks can switch between a week-grouped list and a Kanban board. The selected month, category, and status filter apply to both layouts. In the All category, the board keeps tasks grouped by category. Moving a card updates its task status and completion count.
+
+The Weekly dashboard follows the same pattern: choose any Monday–Sunday week, see week-specific counts and progress, switch category tabs, filter by status, and toggle between a day-grouped list and Kanban board. Tasks can be edited from the list, and the board updates status. New tasks default to today in the current week or Monday in another selected week.
+
+The Todo page header can collapse to a compact title row and expand again to show its description and task creation form. Collapsing preserves an unfinished task draft while the user remains on the page.
+
+The Daily dashboard supports choosing any date, viewing day-specific counts and progress, filtering by category and status, and switching between a task list and Kanban board. The board is the default layout. Creating a task on Daily defaults its due date to the selected day.

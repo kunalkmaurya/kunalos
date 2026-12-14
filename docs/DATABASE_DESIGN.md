@@ -116,3 +116,7 @@ P2 study sessions, flashcards, practice questions, and attachments should each g
 ## Standalone goals
 
 Migration `0007_standalone_goals.sql` creates an owner-scoped `goals` table separate from subjects. It stores time frame, status, optional target date and parent goal. Parent ownership and longer-time-frame rules are checked by the application service. A parent deletion sets child `parent_id` to null.
+
+## Todo categories
+
+Migration `0008_todo_categories.sql` adds a required category name to each standalone todo. Existing rows receive General. Category names are owner-scoped in practice because todos are owner-scoped; users can type a new name when creating a task. Grouping compares names without case sensitivity.

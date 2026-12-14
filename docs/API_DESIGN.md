@@ -234,3 +234,7 @@ Import must never silently overwrite existing data. Its final mode, file size li
 ## Standalone goals API
 
 `GET /api/v1/goals` returns all goals for the signed-in user. `POST /api/v1/goals` creates one. `PATCH /api/v1/goals/{goalId}` replaces its editable fields; `DELETE` removes it and unlinks children. Create and update require `title` (1–160 characters), nullable `description` (up to 2,000), `horizon` (`ten_year`, `five_year`, `two_year`, `one_year`, `month`, `week`), `status` (`not_started`, `in_progress`, `paused`, `completed`), nullable `targetDate` (YYYY-MM-DD), and nullable `parentId` (UUID). A parent must belong to the same user and have a longer time frame. These goals have no subject or topic relationship.
+
+## Standalone todo categories
+
+`GET /api/v1/todos` includes `category` on each standalone todo. `POST /api/v1/todos` requires a nonblank category of at most 80 characters. `PATCH /api/v1/todos/{todoId}` accepts the same category field. The service scopes all reads and writes to the authenticated owner.

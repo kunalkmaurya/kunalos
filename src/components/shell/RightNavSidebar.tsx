@@ -21,11 +21,10 @@ const CONTENT_NAV = [
 ] as const;
 
 const TODO_NAV = [
-  { href: "/todos", view: "all", label: "All Todos" },
-  { href: "/todos?view=board", view: "board", label: "Kanban Board" },
-  { href: "/todos?view=pending", view: "pending", label: "Pending" },
-  { href: "/todos?view=completed", view: "completed", label: "Completed" },
-  { href: "/todos?view=topic-tasks", view: "topic-tasks", label: "Topic Tasks" },
+  { href: "/todos", view: "overview", label: "Overview" },
+  { href: "/todos?view=month", view: "month", label: "Monthly" },
+  { href: "/todos?view=week", view: "week", label: "Weekly" },
+  { href: "/todos?view=day", view: "day", label: "Daily" },
 ] as const;
 
 const GOALS_NAV = [
@@ -89,7 +88,7 @@ export function RightNavSidebar() {
   const isContent = pathname.startsWith("/content");
   const isTodos = pathname.startsWith("/todos");
   const isGoals = pathname.startsWith("/goals");
-  const activeView = searchParams.get("view") || (isTodos ? "all" : "overview");
+  const activeView = searchParams.get("view") || "overview";
 
   const workspaceItems = WORKSPACE_LINKS.map((i) => ({
     ...i,
@@ -103,7 +102,7 @@ export function RightNavSidebar() {
       <>
         <NavSection
           title="Todo"
-          items={TODO_NAV.map((i) => ({ ...i, active: pathname === "/todos" && activeView === i.view }))}
+          items={TODO_NAV.map((i) => ({ ...i, active: pathname === "/todos" && (activeView === i.view || (i.view === "overview" && ["all", "board", "pending", "completed", "topic-tasks"].includes(activeView))) }))}
         />
         <NavSection title="Workspace" items={workspaceItems} spaced />
       </>

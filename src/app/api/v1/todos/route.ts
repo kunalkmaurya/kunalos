@@ -5,6 +5,7 @@ import { createTodo, listTodosDashboard } from "@/services/todos.service";
 const createTodoSchema = z
   .object({
     title: z.string().trim().min(1, "Title is required.").max(240),
+    category: z.string().trim().min(1, "Category is required.").max(80),
     priority: z.enum(["low", "normal", "high"]).optional(),
     dueDate: z
       .string()

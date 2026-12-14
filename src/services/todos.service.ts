@@ -10,6 +10,7 @@ export interface TodoDto {
   isDone: boolean;
   status: TodoStatus;
   priority: TopicPriority;
+  category: string;
   dueDate: string | null;
   createdAt: string;
   updatedAt: string;
@@ -36,7 +37,8 @@ interface TodoRow {
   is_done: boolean;
   status: TodoStatus;
   priority: TopicPriority;
-  due_date: Date | string | null;
+  category: string;
+  due_date: string | null;
   created_at: Date;
   updated_at: Date;
 }
@@ -51,12 +53,6 @@ interface TopicTaskRow {
   updated_at: Date;
 }
 
-function formatDateOnly(val: Date | string | null): string | null {
-  if (!val) return null;
-  if (typeof val === "string") return val.slice(0, 10);
-  return val.toISOString().slice(0, 10);
-}
-
 function mapTodoRow(row: TodoRow): TodoDto {
   return {
     id: row.id,
@@ -64,7 +60,8 @@ function mapTodoRow(row: TodoRow): TodoDto {
     isDone: row.is_done,
     status: row.status,
     priority: row.priority,
-    dueDate: formatDateOnly(row.due_date),
+    category: row.category,
+    dueDate: row.due_date,
     createdAt: row.created_at.toISOString(),
     updatedAt: row.updated_at.toISOString(),
   };
@@ -73,7 +70,7 @@ function mapTodoRow(row: TodoRow): TodoDto {
 export async function listTodosDashboard(ownerId: string): Promise<TodosDashboardData> {
   const [todosRes, tasksRes] = await Promise.all([
     query<TodoRow>(
-      `SELECT id, title, is_done, status, priority, due_date, created_at, updated_at
+      `SELECT id, title, is_done, status, priority, category, to_char(due_date, 'YYYY-MM-DD') AS due_date, created_at, updated_at
        FROM todos
        WHERE owner_id = $1
        ORDER BY is_done ASC,
@@ -113,15 +110,15 @@ export async function listTodosDashboard(ownerId: string): Promise<TodosDashboar
 
 export async function createTodo(
   ownerId: string,
-  input: { title: string; priority?: TopicPriority; dueDate?: string | null; status?: TodoStatus }
+  input: { title: string; category: string; priority?: TopicPriority; dueDate?: string | null; status?: TodoStatus }
 ): Promise<TodoDto> {
   const status = input.status ?? "todo";
   const isDone = status === "done";
   const res = await query<TodoRow>(
-    `INSERT INTO todos (owner_id, title, is_done, status, priority, due_date)
-     VALUES ($1, $2, $3, $4, $5, $6)
-     RETURNING id, title, is_done, status, priority, due_date, created_at, updated_at`,
-    [ownerId, input.title.trim(), isDone, status, input.priority ?? "normal", input.dueDate ?? null]
+    `INSERT INTO todos (owner_id, title, is_done, status, priority, category, due_date)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
+     RETURNING id, title, is_done, status, priority, category, to_char(due_date, 'YYYY-MM-DD') AS due_date, created_at, updated_at`,
+    [ownerId, input.title.trim(), isDone, status, input.priority ?? "normal", input.category.trim(), input.dueDate ?? null]
   );
   return mapTodoRow(res.rows[0]);
 }
@@ -134,6 +131,7 @@ export async function updateTodo(
     isDone?: boolean;
     status?: TodoStatus;
     priority?: TopicPriority;
+    category?: string;
     dueDate?: string | null;
   }
 ): Promise<TodoDto> {
@@ -159,6 +157,10 @@ export async function updateTodo(
     params.push(input.priority);
     sets.push(`priority = $${params.length}`);
   }
+  if (input.category !== undefined) {
+    params.push(input.category.trim());
+    sets.push(`category = $${params.length}`);
+  }
   if (input.dueDate !== undefined) {
     params.push(input.dueDate);
     sets.push(`due_date = $${params.length}`);
@@ -168,7 +170,7 @@ export async function updateTodo(
     `UPDATE todos
      SET ${sets.join(", ")}
      WHERE owner_id = $1 AND id = $2
-     RETURNING id, title, is_done, status, priority, due_date, created_at, updated_at`,
+     RETURNING id, title, is_done, status, priority, category, to_char(due_date, 'YYYY-MM-DD') AS due_date, created_at, updated_at`,
     params
   );
 

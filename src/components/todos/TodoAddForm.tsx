@@ -4,17 +4,29 @@ import { useState, type FormEvent } from "react";
 import { apiFetch } from "@/lib/api-client";
 import type { TodoDto } from "@/services/todos.service";
 import type { TopicPriority } from "@/types/domain";
+import { Select } from "@/components/ui/Select";
+
+const PRIORITIES = [
+  { value: "high", label: "High priority" },
+  { value: "normal", label: "Normal" },
+  { value: "low", label: "Low" },
+] as const;
 
 export function TodoAddForm({
   onCreated,
   onError,
+  defaultDueDate = "",
+  categories = [],
 }: {
   onCreated: (todo: TodoDto) => void;
   onError: (msg: string | null) => void;
+  defaultDueDate?: string;
+  categories?: string[];
 }) {
   const [title, setTitle] = useState("");
   const [priority, setPriority] = useState<TopicPriority>("normal");
-  const [dueDate, setDueDate] = useState("");
+  const [dueDate, setDueDate] = useState(defaultDueDate);
+  const [category, setCategory] = useState("General");
   const [saving, setSaving] = useState(false);
 
   async function handleSubmit(e: FormEvent) {
@@ -27,12 +39,14 @@ export function TodoAddForm({
         method: "POST",
         body: JSON.stringify({
           title: title.trim(),
+          category: category.trim() || "General",
           priority,
           dueDate: dueDate || null,
         }),
       });
       setTitle("");
-      setDueDate("");
+      setCategory("General");
+      setDueDate(defaultDueDate);
       setPriority("normal");
       onCreated(created);
     } catch (err) {
@@ -52,16 +66,12 @@ export function TodoAddForm({
         aria-label="New todo title"
         className="h-10 min-w-56 flex-1 rounded-[3px] border border-[#c6c6c6] bg-white px-3 text-sm focus:border-[#0f62fe]"
       />
-      <select
-        value={priority}
-        onChange={(e) => setPriority(e.target.value as TopicPriority)}
-        aria-label="Todo priority"
-        className="h-10 rounded-[3px] border border-[#c6c6c6] bg-white px-2.5 text-xs text-[#161616]"
-      >
-        <option value="high">High priority</option>
-        <option value="normal">Normal</option>
-        <option value="low">Low</option>
-      </select>
+      <input value={category} onChange={(event) => setCategory(event.target.value)}
+        list="todo-categories" maxLength={80} placeholder="Category (e.g. DSA)" aria-label="Task category"
+        className="h-10 min-w-36 rounded-[3px] border border-[#c6c6c6] bg-white px-3 text-sm" />
+      <datalist id="todo-categories">{categories.map((name) => <option key={name} value={name} />)}</datalist>
+      <Select value={priority} onChange={setPriority} options={PRIORITIES}
+        ariaLabel="Todo priority" className="h-10 min-w-36" />
       <input
         type="date"
         value={dueDate}
