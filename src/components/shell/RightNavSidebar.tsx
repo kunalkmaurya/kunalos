@@ -28,6 +28,17 @@ const TODO_NAV = [
   { href: "/todos?view=topic-tasks", view: "topic-tasks", label: "Topic Tasks" },
 ] as const;
 
+const GOALS_NAV = [
+  { href: "/goals", view: "overview", label: "Overview" },
+  { href: "/goals?view=focus", view: "focus", label: "Month & week focus" },
+  { href: "/goals?view=ten_year", view: "ten_year", label: "10-year goals" },
+  { href: "/goals?view=five_year", view: "five_year", label: "5-year goals" },
+  { href: "/goals?view=two_year", view: "two_year", label: "2-year goals" },
+  { href: "/goals?view=one_year", view: "one_year", label: "1-year goals" },
+  { href: "/goals?view=month", view: "month", label: "Monthly goals" },
+  { href: "/goals?view=week", view: "week", label: "Weekly goals" },
+] as const;
+
 const WORKSPACE_LINKS = [
   { href: "/subjects", label: "All Subjects" },
   { href: "/search", label: "Search" },
@@ -77,12 +88,15 @@ export function RightNavSidebar() {
   const searchParams = useSearchParams();
   const isContent = pathname.startsWith("/content");
   const isTodos = pathname.startsWith("/todos");
+  const isGoals = pathname.startsWith("/goals");
   const activeView = searchParams.get("view") || (isTodos ? "all" : "overview");
 
   const workspaceItems = WORKSPACE_LINKS.map((i) => ({
     ...i,
     active: pathname.startsWith(i.href),
   }));
+
+  if (isGoals) return <><NavSection title="Goals" items={GOALS_NAV.map(i=>({...i,active:activeView===i.view}))} /><NavSection title="Workspace" items={workspaceItems} spaced /></>;
 
   if (isTodos) {
     return (

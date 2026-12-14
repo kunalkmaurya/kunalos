@@ -101,7 +101,7 @@ export const WORKSPACE_AREAS: Record<WorkspaceAreaKey, AreaConfig> = {
     key: "goals",
     eyebrow: "Workspace / Goals",
     title: "Goals Dashboard",
-    subtitle: "Monitor subject learning goals, target dates, and completion progress.",
+    subtitle: "Plan independent goals across years, months, and weeks.",
     metrics: [
       { label: "Tracking", value: "Goal + Target Date", hint: "Persisted in PostgreSQL" },
       { label: "Progress", value: "Topic-driven", hint: "Completed / total" },
