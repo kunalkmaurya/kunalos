@@ -230,3 +230,7 @@ Import must never silently overwrite existing data. Its final mode, file size li
 3. Should the subject outline endpoint return the whole hierarchy or use pagination from launch?
 4. Should reorder requests include an explicit list version for stronger concurrency control? The current contract detects changed ID sets but not two simultaneous reorders of the same set.
 5. What rate limits and data size limits fit expected personal usage?
+
+## Standalone goals API
+
+`GET /api/v1/goals` returns all goals for the signed-in user. `POST /api/v1/goals` creates one. `PATCH /api/v1/goals/{goalId}` replaces its editable fields; `DELETE` removes it and unlinks children. Create and update require `title` (1–160 characters), nullable `description` (up to 2,000), `horizon` (`ten_year`, `five_year`, `two_year`, `one_year`, `month`, `week`), `status` (`not_started`, `in_progress`, `paused`, `completed`), nullable `targetDate` (YYYY-MM-DD), and nullable `parentId` (UUID). A parent must belong to the same user and have a longer time frame. These goals have no subject or topic relationship.

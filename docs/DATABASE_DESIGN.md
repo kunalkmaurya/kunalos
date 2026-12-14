@@ -112,3 +112,7 @@ P2 study sessions, flashcards, practice questions, and attachments should each g
 2. Rich-text editor format and maximum note size.
 3. Whether English-only full-text search is sufficient.
 4. Whether export belongs in P0 because the notes are important to retain.
+
+## Standalone goals
+
+Migration `0007_standalone_goals.sql` creates an owner-scoped `goals` table separate from subjects. It stores time frame, status, optional target date and parent goal. Parent ownership and longer-time-frame rules are checked by the application service. A parent deletion sets child `parent_id` to null.

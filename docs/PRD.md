@@ -166,3 +166,7 @@ For an initial personal release, validate with real use rather than a fixed grow
 5. Is data export a first-release requirement because the notes are important to keep long term?
 6. Should review dates be scheduled manually, or should the app suggest intervals?
 7. Should the dashboard emphasize goals, due reviews, or the learner's current topics?
+
+## Standalone goals workspace
+
+The `/goals` workspace is independent of learning subjects. A user can create 10-year, 5-year, 2-year, 1-year, monthly, and weekly goals. Each goal has a title, optional description and target date, and a status. A shorter goal may link to one longer goal, but the link is optional. The goals dashboard offers an overview, month and week focus, and a view for each time frame. Learning subject goals remain part of the learning area and do not appear here.

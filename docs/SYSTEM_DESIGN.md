@@ -146,3 +146,7 @@ Keep data access on the server and send only data needed by each screen. Paginat
 3. Should export be promoted from P1 to P0 given the value of personal notes?
 4. Should note editing support images and code blocks? This affects storage, rendering, and import/export.
 5. How should a note conflict be presented if the same topic is edited in two tabs or devices?
+
+## Standalone goals workspace
+
+The goals workspace stores independent records in `goals` with an owner, time frame, status, optional date, and optional parent goal. Parent links must point to a longer time frame owned by the same user. Deleting a parent retains its children and clears their parent links. The `/goals` page reads from the server and mutations use authenticated `/api/v1/goals` routes.
