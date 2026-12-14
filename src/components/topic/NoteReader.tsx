@@ -106,7 +106,7 @@ export function NoteReader({ doc }: { doc: NoteDocument }) {
   if (isEmpty) {
     return (
       <div className="min-h-[280px] p-6 text-sm text-[#525252]">
-        No notes written yet. Switch to Edit or Markdown to start writing.
+        No notes written yet. Select Edit to start writing.
       </div>
     );
   }

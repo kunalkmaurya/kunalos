@@ -4,7 +4,8 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { StatusTag } from "@/components/ui/StatusTag";
-import type { TopicDto, TopicPriority, TopicStatus } from "@/types/domain";
+import { Select } from "@/components/ui/Select";
+import type { TopicDto, TopicStatus } from "@/types/domain";
 
 interface TopicHeaderBarProps {
   topic: TopicDto;
@@ -101,17 +102,10 @@ export function TopicHeaderBar({
             <option value="reviewing">Status: Reviewing</option>
             <option value="completed">Status: Completed</option>
           </select>
-          <select
-            aria-label="Topic priority"
-            disabled={readOnly}
-            value={topic.priority}
-            onChange={(e) => void onPatch({ priority: e.target.value as TopicPriority })}
-            className="h-9 rounded-[3px] border border-[#c6c6c6] bg-white px-2.5 text-xs font-medium text-[#161616] focus:border-[#0f62fe]"
-          >
-            <option value="low">Priority: Low</option>
-            <option value="normal">Priority: Normal</option>
-            <option value="high">Priority: High</option>
-          </select>
+          <Select value={topic.priority} disabled={readOnly} ariaLabel="Topic priority"
+            onChange={(priority) => void onPatch({ priority })}
+            options={[{ value: "low", label: "Priority: Low" }, { value: "normal", label: "Priority: Normal" }, { value: "high", label: "Priority: High" }]}
+            className="h-9 min-w-36" />
           <input
             type="date"
             aria-label="Review date"

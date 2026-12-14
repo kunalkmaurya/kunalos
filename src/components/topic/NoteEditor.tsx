@@ -28,7 +28,7 @@ export function NoteEditor({
   const initialDoc = (initialNote?.content as NoteDocument | undefined) ?? EMPTY_NOTE_DOC;
   const [doc, setDoc] = useState<NoteDocument>(initialDoc);
   const [mdText, setMdText] = useState(() => noteDocToMarkdown(initialDoc));
-  const [mode, setMode] = useState<ViewMode>(readOnly ? "reader" : "edit");
+  const [mode, setMode] = useState<ViewMode>("reader");
 
   const {
     setVersion, saveState, setSaveState, errorMsg, setErrorMsg,
@@ -85,11 +85,12 @@ export function NoteEditor({
       onClick={() => switchMode(m)}
       aria-label={label}
       title={label}
-      className={`inline-flex h-8 w-8 items-center justify-center rounded-[4px] transition-colors ${
+      className={`inline-flex h-8 items-center justify-center gap-1.5 rounded-[4px] px-2.5 text-xs font-medium transition-colors ${
         mode === m ? "bg-[#0f62fe] text-white shadow-2xs" : "text-[#525252] hover:bg-white hover:text-[#161616]"
       }`}
     >
       {icon}
+      <span>{label}</span>
     </button>
   );
 
@@ -119,7 +120,7 @@ export function NoteEditor({
         </div>
         <div className="flex items-center gap-3">
           <NoteSaveStatus saveState={saveState} />
-          {!readOnly ? (
+          {!readOnly && (mode !== "reader" || saveState !== "saved") ? (
             <button
               type="button"
               disabled={saveState === "saving" || saveState === "saved"}
